@@ -8,10 +8,11 @@ which reference locations are informative for each query spot.
 QMem-ST performs gene imputation in both directions, with each section serving
 in turn as the query. A dual-branch variational autoencoder learns relationships
 between gene panels and estimates target-gene expression from the observed query
-genes. Cross-attention retrieves reference spots using learned feature similarity
-and an optional spatial prior. A gene-conditioned decoder refines the initial
-prediction using both latent reference features and measured target-gene
-expression from the retrieved spots.
+genes. For each query spot, QMem-ST weights candidate reference spots using
+learned feature similarity and an optional spatial prior. The resulting attention
+weights are shared by the latent and expression readouts. A gene-conditioned
+decoder uses the retrieved latent features and measured target-gene expression
+to refine the initial prediction.
 
 ## Quick start
 
