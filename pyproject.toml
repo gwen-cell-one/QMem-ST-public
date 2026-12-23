@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmem-st"
+version = "0.2.0"
+description = "Query-guided memory retrieval for spatial gene imputation"
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.21", "pandas>=1.3", "torch>=1.12", "scipy>=1.7", "matplotlib>=3.5"]
+
+[project.urls]
+Repository = "https://github.com/gwen-cell-one/QMem-ST-public"
+
+[project.optional-dependencies]
+prepare = ["anndata>=0.8"]
+test = ["pytest>=7"]
+
+[project.scripts]
+qmem-predict = "qmem_st.predict:main"
+qmem-train = "qmem_st.train:main"
+qmem-prepare = "qmem_st.data:main"
+qmem-reproduce = "qmem_st.report:main"
+qmem-benchmark = "qmem_st.benchmark:main"
+qmem-score = "qmem_st.metrics:main"
+qmem-plot = "qmem_st.plot:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qmem_st = ["scButterfly-MIT.txt"]

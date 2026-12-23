@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite QMem-ST and the original dataset publications when using this software."
+type: software
+title: "QMem-ST: Query-Guided Memory Retrieval for Bidirectional Gene Imputation in Spatial Transcriptomics"
+authors:
+  - given-names: Guangyu
+    family-names: Huang
+    orcid: "https://orcid.org/0009-0001-4451-8050"
+  - given-names: Zhongshen
+    family-names: Li
+    orcid: "https://orcid.org/0009-0007-8656-3064"
+  - given-names: Wenjun
+    family-names: Shen
+    orcid: "https://orcid.org/0000-0001-5744-505X"
+  - given-names: Shen
+    family-names: You
+    orcid: "https://orcid.org/0000-0003-3652-6381"
+  - given-names: Cheng
+    family-names: Liu
+    orcid: "https://orcid.org/0000-0002-7204-7030"
+  - given-names: Hau-San
+    family-names: Wong
+    orcid: "https://orcid.org/0000-0002-1530-7529"
+version: 0.2.0
+repository-code: "https://github.com/gwen-cell-one/QMem-ST-public"
+license: MIT

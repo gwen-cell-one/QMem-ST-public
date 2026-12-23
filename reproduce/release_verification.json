@@ -1,0 +1,61 @@
+{
+  "release": "0.2.0",
+  "regression_tests_passed": 4,
+  "core104_cpu_example": {
+    "method": "QMem-ST",
+    "PCC": 0.3679870718515381,
+    "MAE": 0.3209244989869718,
+    "MSE": 0.2591875809041637
+  },
+  "user_input_converter_check": "passed with reversed source and target columns",
+  "core_only_training_smoke": {
+    "epochs": {
+      "pretrain": 1,
+      "joint": 1,
+      "graph": 1,
+      "output_adapter": 1,
+      "mask_depth": 1,
+      "memory": 1
+    },
+    "test_data_loaded": false
+  },
+  "fresh_frozen_checkpoint_benchmark": {
+    "status": "passed",
+    "case_summaries": 480,
+    "maximum_metric_difference": {
+      "PCC": 2.184311576058917e-08,
+      "MAE": 2.917871322338783e-08,
+      "MSE": 8.150076719060095e-08
+    },
+    "scope": "Fresh checkpoint inference for Query and QMem-ST; third-party baseline values are released separately"
+  },
+  "benchmark_data": "prepared tTMA1 test archive plus locally prepared independent BRCA case",
+  "numerical_figures_checked": [
+    "2E",
+    "3A",
+    "3B",
+    "6G"
+  ],
+  "tables_checked": [
+    "S10",
+    "S11"
+  ],
+  "frozen_checkpoints_retrained": false,
+  "paper_spatial_panels_exported": [
+    "2C",
+    "3C",
+    "3D"
+  ],
+  "spatial_panel_source": "Reviewed manuscript figure artwork, exported with original color scales and annotations",
+  "figure2c_quick_start": {
+    "core": 90,
+    "gene": "CD3E",
+    "query_panel": "Lung",
+    "input_fraction": 1.0,
+    "n_query_bins": 355,
+    "pcc": 0.7278775874845126,
+    "mae": 0.37352845072746277,
+    "measured_coordinates_and_model_values_match_frozen_panel": true,
+    "baselines": "frozen values plotted in manuscript Figure 2C"
+  }
+}
