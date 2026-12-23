@@ -1,9 +1,12 @@
 # QMem-ST
 
-QMem-ST imputes unmeasured genes in a spatial transcriptomics query section
-using observed query genes and measured target genes in a paired reference
-section. It first predicts from the query and then refines the prediction
-using both a latent and an expression readout from the reference.
+QMem-ST imputes unmeasured gene expression in either direction across paired
+spatial transcriptomics sections. It first predicts target-gene expression from
+the observed query genes, then uses cross-attention to retrieve reference spots
+based on learned feature similarity and an optional spatial prior. Using the same
+attention weights, the latent readout aggregates reference features and the
+expression readout transfers measured target-gene expression. A gene-conditioned
+decoder uses both readouts to refine the initial prediction at each query spot.
 
 ## Quick start
 
