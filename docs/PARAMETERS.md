@@ -50,7 +50,6 @@ prediction loss, PCC loss (0.1), residual Smooth-L1 and PCC losses (0.1 each),
 and correction regularization (0.001). These settings are explicit in
 `train.py`. Validation mean gene-wise PCC selects each later-stage checkpoint.
 
-The paper's frozen checkpoints come from the benchmark training configuration,
-which differs from the core objective implemented in the release trainer. Use
-the bundled checkpoints to reproduce the reported inference results and the
-held-out data to evaluate newly trained models.
+The bundled checkpoints are the same weights used for the reported inference
+results. For new models, the released trainer uses the five-term core memory
+objective described in the manuscript.
