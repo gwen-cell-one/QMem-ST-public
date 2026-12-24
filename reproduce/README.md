@@ -10,12 +10,10 @@ Run from the source root after `python -m pip install .`.
 2. Run `qmem-reproduce --spatial-panels --output results/paper` to export
    Fig. 2C (tTMA1 spatial expression), Fig. 3C (independent BRCA spatial
    expression) and Fig. 3D (BRCA marker expression on fixed UMAP coordinates).
-   The command plots relative changes in PCC, MAE and MSE for Fig. 6G using
-   archived readout scores. The generated plot uses its own layout. It also
-   recalculates the PCC summaries in Tables S10 and S11 and checks them against
-   the reported values. Run without `--spatial-panels` to generate the budget
-   plots (Figs. 2E, 3A and 3B) from archived scores in place of the three PNG
-   exports.
+   It also redraws Fig. 6G and verifies Tables S10 and S11 from the frozen
+   scores. Run without `--spatial-panels` to redraw the budget plots
+   instead. The image exports retain the manuscript panels and their
+   annotations. The redrawn comparisons have their own layout.
 3. Extract the [test archive](../docs/DATA_SOURCES.md) and run
    `qmem-benchmark --dataset ttma1 --device cpu --output results/ttma1`.
    The script performs fresh inference, aggregates by held-out patient group

@@ -47,17 +47,16 @@ fields. Different gene panels require training compatible weights.
 | Goal | Command or input |
 | --- | --- |
 | Reproduce the CD3E example in Fig. 2C with fresh QMem-ST inference | `python examples/reproduce_figure2c_core90.py` |
-| Export manuscript panels [Fig. 2C](paper_data/spatial_panels/Figure2C.png), [Fig. 3C](paper_data/spatial_panels/Figure3C.png) and [Fig. 3D](paper_data/spatial_panels/Figure3D.png), plot the Fig. 6G readout comparisons from archived scores, and check Tables S10–S11 | `qmem-reproduce --spatial-panels --output results/paper` |
+| Export manuscript panels [Fig. 2C](paper_data/spatial_panels/Figure2C.png), [Fig. 3C](paper_data/spatial_panels/Figure3C.png) and [Fig. 3D](paper_data/spatial_panels/Figure3D.png), redraw Fig. 6G and verify Tables S10–S11 | `qmem-reproduce --spatial-panels --output results/paper` |
 | Run fresh inference in both directions on the tTMA1 test set | Extract the test archive and run `qmem-benchmark --dataset ttma1 --device cpu --output results/ttma1` |
 | Run fresh inference on the independent BRCA pair | Supply the prepared pair and run `qmem-benchmark --dataset brca --device cpu --output results/brca` |
 | Run regression tests | `python -m unittest discover -s tests -v` |
 
-The report command copies the three manuscript panels as PNGs and plots the
-Fig. 6G readout comparisons from archived scores. It also recalculates the
-PCC summaries in Tables S10 and S11 from archived evaluation records and checks
-them against the reported values. The benchmark commands run fresh inference
-and check the resulting scores. See the [reproduction guide](reproduce/README.md)
-and the [data sources](docs/DATA_SOURCES.md) for preparation and provenance.
+The three spatial panels are exported as they appear in the paper. Fig. 6G
+and the tables are rebuilt from archived scores. Fresh inference checks the
+Query and QMem-ST predictions against the manuscript scores. See the
+[reproduction guide](reproduce/README.md) and the [data sources](docs/DATA_SOURCES.md)
+for preparation and provenance.
 
 ## Train a model
 
@@ -67,12 +66,13 @@ With the prepared tTMA1 train and validation files extracted, run:
 qmem-train configs/ttma1_breast.json --manifest datasets/ttma1/breast/manifest.json --device cuda --output results/train_breast
 ```
 
-Use the Lung config and manifest for the other direction. The released trainer
-implements the six stages and the five terms of the core memory objective
-described in the manuscript. Use the bundled checkpoints to reproduce the
-reported inference results. The [parameters guide](docs/PARAMETERS.md#training)
-describes the training objectives and checkpoint provenance, and the
-[reproduction guide](reproduce/README.md) includes a CPU smoke test.
+Use the Lung config and manifest for the other direction. The trainer
+implements the six stages and the five core memory-loss terms described
+in the manuscript. The bundled checkpoints are frozen from the benchmark
+runs. The two workflows
+share the model and inference code. The [parameters guide](docs/PARAMETERS.md)
+gives the training details, and the reproduction guide includes a CPU
+smoke test.
 
 ## Cite and reuse
 
